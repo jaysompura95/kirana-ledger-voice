@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#D9531E" />
+  <title>KiranaLedger Voice — बोलो, हिसाब लिखो</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="brand-row">
+        <div class="brand-logo" aria-hidden="true">📒</div>
+        <div class="brand-text">
+          <h1>KiranaLedger <span class="badge-voice">VOICE</span></h1>
+          <p class="subtitle">Sharma General Store • <span id="today-summary">₹1,570 Total Udhar</span></p>
+        </div>
+        <button id="btn-reset-demo" class="icon-btn" title="Reset Demo Data" aria-label="Reset Demo Data">
+          ↻
+        </button>
+      </div>
+
+      <!-- Language Mode Toggle -->
+      <div class="lang-toggle-bar" role="group" aria-label="Preferred Voice Language">
+        <button class="lang-pill" data-lang="hindi">हिन्दी (Hindi)</button>
+        <button class="lang-pill active" data-lang="hinglish">Hinglish</button>
+        <button class="lang-pill" data-lang="regional">UP / Bhojpuri</button>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="app-main">
+      <!-- Live Voice Status & Transcript Banner -->
+      <section id="voice-status-card" class="voice-status-card hidden" aria-live="polite">
+        <div class="status-header">
+          <span id="status-badge" class="status-badge">Listening...</span>
+          <button id="btn-cancel-voice" class="text-btn-sm">Cancel</button>
+        </div>
+        <p id="live-transcript" class="live-transcript">“...”</p>
+        <p id="system-prompt-text" class="system-prompt-text"></p>
+      </section>
+
+      <!-- Disambiguation / Clarification Card (One-line question for uncertain field only) -->
+      <section id="clarify-card" class="clarify-card hidden" aria-live="assertive">
+        <div class="clarify-header">
+          <span class="clarify-icon">🤔</span>
+          <div>
+            <h2 id="clarify-title">Thoda clear karein</h2>
+            <p id="clarify-question" class="clarify-question"></p>
+          </div>
+        </div>
+        <div id="clarify-options" class="clarify-options"></div>
+        <div class="clarify-footer">
+          <span class="hint-text">Bolein ya upar tap karein</span>
+        </div>
+      </section>
+
+      <!-- Confirmation Preview Card -->
+      <section id="confirm-card" class="confirm-card hidden" aria-live="polite">
+        <div class="confirm-card-top">
+          <span id="confirm-type-badge" class="type-badge credit">UDHAR</span>
+          <button id="btn-manual-edit" class="edit-pill-btn">✏️ Edit</button>
+        </div>
+
+        <div id="confirm-fields" class="confirm-fields">
+          <!-- Populated dynamically -->
+        </div>
+
+        <div id="confirm-balance-preview" class="balance-preview-box hidden">
+          <!-- Running balance preview -->
+        </div>
+
+        <div class="confirm-readback-box">
+          <span class="speaker-anim" id="speaker-anim">🔊</span>
+          <p id="confirm-readback-text"></p>
+        </div>
+
+        <div class="confirm-actions">
+          <button id="btn-reject-entry" class="btn-secondary">
+            Nahi / Badlo
+          </button>
+          <button id="btn-confirm-entry" class="btn-primary">
+            ✓ Haan, Save Karo
+          </button>
+        </div>
+      </section>
+
+      <!-- Lookup Result Card -->
+      <section id="lookup-card" class="lookup-card hidden" aria-live="polite">
+        <div class="lookup-top">
+          <span class="type-badge lookup">HISAAB / BALANCE</span>
+          <button id="btn-close-lookup" class="text-btn-sm">Done</button>
+        </div>
+        <div id="lookup-body" class="lookup-body"></div>
+      </section>
+
+      <!-- Navigation Tabs for Ledger / Stock -->
+      <div class="ledger-tabs" role="tablist">
+        <button class="tab-btn active" data-tab="recent" role="tab" aria-selected="true">Recent Entries</button>
+        <button class="tab-btn" data-tab="customers" role="tab" aria-selected="false">Udhar Khata</button>
+        <button class="tab-btn" data-tab="stock" role="tab" aria-selected="false">Low Stock</button>
+      </div>
+
+      <!-- Recent Entries / Customers / Stock List -->
+      <section id="ledger-list-section" class="ledger-list-section">
+        <ul id="ledger-list" class="ledger-list"></ul>
+      </section>
+
+      <!-- Demo / Simulator Drawer for Easy Testing -->
+      <details class="simulator-drawer">
+        <summary>🎙️ Test Voice Scenarios &amp; Manual Type (Demo)</summary>
+        <div class="simulator-content">
+          <p class="sim-hint">Mic ke bina test karne ke liye kisi bhi scenario par tap karein, ya niche type karein:</p>
+          <div class="sim-chips">
+            <button class="sim-chip" data-text="Ramesh Sharma ke 350 rupaye udhar likh lo aur 8 packet Maggi bachi hai">
+              “Ramesh Sharma ke 350 udhar + 8 Maggi”
+            </button>
+            <button class="sim-chip" data-text="Ramesh bhai ke 350 rupaye udhar likh lo">
+              Ambiguous: “Ramesh bhai ke 350 udhar”
+            </button>
+            <button class="sim-chip" data-text="Ramesh Sharma ne 500 de diye">
+              Payment: “Ramesh Sharma ne 500 de diye”
+            </button>
+            <button class="sim-chip" data-text="Ramesh Sharma ka kitna baaki hai?">
+              Lookup: “Ramesh Sharma ka kitna baaki hai?”
+            </button>
+            <button class="sim-chip" data-text="Sunita didi ke teen sau pachas rupaiya udhaar likh da aur chini paanch kilo bachal ba">
+              Regional (UP/Bhojpuri): “teen sau pachas likh da...”
+            </button>
+            <button class="sim-chip noise-chip" data-noise="true">
+              🔊 Simulate Shop Noise (Low Confidence)
+            </button>
+          </div>
+          <form id="manual-voice-form" class="manual-voice-form">
+            <input id="manual-voice-input" type="text" placeholder="Type Hinglish/Hindi voice command..." autocomplete="off" />
+            <button type="submit" class="btn-send-sim">Bol</button>
+          </form>
+        </div>
+      </details>
+    </main>
+
+    <!-- Bottom Sticky Mic Dock -->
+    <footer class="mic-dock">
+      <p id="mic-hint" class="mic-hint">Tap ya Hold karke bolein • e.g. “Ramesh ke 200 udhar”</p>
+      <div class="mic-btn-wrapper">
+        <div id="mic-pulse-ring" class="mic-pulse-ring"></div>
+        <button id="btn-mic" class="btn-mic" aria-label="Tap or hold to speak">
+          <svg class="mic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+            <line x1="12" x2="12" y1="19" y2="22"/>
+          </svg>
+        </button>
+      </div>
+    </footer>
+
+    <!-- One-Tap Manual Edit Modal -->
+    <div id="edit-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="edit-modal-title">
+      <div class="modal-sheet">
+        <div class="modal-header">
+          <h2 id="edit-modal-title">Entry Sudharein (Quick Edit)</h2>
+          <button id="btn-close-modal" class="icon-btn" aria-label="Close">✕</button>
+        </div>
+        <form id="edit-entry-form" class="edit-form">
+          <div class="form-group">
+            <label for="edit-type">Entry Type</label>
+            <select id="edit-type">
+              <option value="credit">Udhar (Credit)</option>
+              <option value="payment">Jama (Payment Received)</option>
+              <option value="stock">Stock Update Only</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="edit-customer">Customer Name</label>
+            <input id="edit-customer" type="text" placeholder="e.g. Ramesh Sharma" />
+          </div>
+          <div class="form-group">
+            <label for="edit-amount">Amount (₹)</label>
+            <input id="edit-amount" type="number" min="0" step="1" placeholder="e.g. 350" />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="edit-item">Item Name (Optional)</label>
+              <input id="edit-item" type="text" placeholder="e.g. Maggi" />
+            </div>
+            <div class="form-group">
+              <label for="edit-qty">Stock Left</label>
+              <input id="edit-qty" type="number" min="0" step="1" placeholder="e.g. 8" />
+            </div>
+          </div>
+          <div class="modal-actions">
+            <button type="button" id="btn-cancel-edit" class="btn-secondary">Cancel</button>
+            <button type="submit" class="btn-primary">Update Preview</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden" role="status"></div>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

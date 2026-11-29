@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KiranaLedger Voice — Pitch Deck</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --card: #ffffff;
+      --ink: #1c1917;
+      --muted: #57534e;
+      --accent: #d9531e;
+      --accent-soft: #ffedd5;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --amber: #d97706;
+      --border: #e7e2d8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, sans-serif;
+      background: #1c1917;
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .deck-frame {
+      width: 100%;
+      max-width: 960px;
+      aspect-ratio: 16 / 9;
+      background: var(--bg);
+      border-radius: 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+    }
+    .slide {
+      display: none;
+      flex: 1;
+      padding: 44px 52px;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .slide.active { display: flex; }
+    .slide-tag {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+    h1 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      margin-top: 14px;
+    }
+    h2 {
+      font-size: 2.05rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-top: 10px;
+    }
+    .lead {
+      font-size: 1.15rem;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-top: 12px;
+      max-width: 720px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 22px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 22px;
+    }
+    .card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .card h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .card p, .card li {
+      font-size: 0.92rem;
+      color: var(--muted);
+      line-height: 1.48;
+    }
+    .card ul { padding-left: 18px; display: grid; gap: 6px; }
+    .stat {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+    .quote-box {
+      background: #fff7ed;
+      border-left: 4px solid var(--accent);
+      padding: 16px 20px;
+      border-radius: 10px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #9a3412;
+      margin-top: 18px;
+    }
+    .slide-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      margin-top: 16px;
+    }
+    .controls {
+      display: flex;
+      gap: 12px;
+      margin-top: 16px;
+      align-items: center;
+      color: #e7e2d8;
+      font-size: 0.9rem;
+    }
+    .nav-btn {
+      background: #292524;
+      color: #ffffff;
+      border: 1px solid #44403c;
+      padding: 8px 18px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .nav-btn:hover { background: var(--accent); border-color: var(--accent); }
+    .demo-link {
+      color: #fb923c;
+      text-decoration: none;
+      font-weight: 700;
+      margin-left: 14px;
+    }
+    @media (max-width: 780px) {
+      .deck-frame { aspect-ratio: auto; min-height: 520px; }
+      .slide { padding: 26px 22px; }
+      h1 { font-size: 1.8rem; }
+      h2 { font-size: 1.45rem; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="deck-frame">
+    <!-- Slide 1: Cover -->
+    <section class="slide active">
+      <div>
+        <span class="slide-tag">Seed / Prototype Pitch • Bharat Retail AI</span>
+        <h1>KiranaLedger Voice<br><span style="color: var(--accent);">बोलो, हिसाब लिखो</span></h1>
+        <p class="lead">
+          A mobile-first, voice-first udhar &amp; low-stock ledger for India's 12M+ neighborhood kirana shopkeepers—speaking Hindi, Hinglish, and regional accents naturally.
+        </p>
+        <div class="quote-box">
+          “Ramesh bhai ke 350 rupaye udhar likh lo aur 8 packet Maggi bachi hai.” → Done in 3 seconds, hands-free.
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>KiranaLedger Voice</span>
+        <span>Slide 1 / 8</span>
+      </div>
+    </section>
+
+    <!-- Slide 2: The Problem -->
+    <section class="slide">
+      <div>
+        <span class="slide-tag">The Problem</span>
+        <h2>Paper Khata &amp; Typing Fail During Shop Rush</h2>
+        <div class="grid-3">
+          <div class="card">
+            <div class="stat">12M+</div>
+            <h3>Kirana Stores</h3>
+            <p>Neighborhood grocers &amp; small stalls across Tier-1, Tier-2, and Tier-3 India still rely on paper notebooks.</p>
+          </div>
+          <div class="card">
+            <div class="stat">3–5x</div>
+            <h3>Slower to Type</h3>
+            <p>Existing ledger apps require tapping through English menus &amp; small keyboards while 4 customers wait at the counter.</p>
+          </div>
+          <div class="card">
+            <div class="stat">₹18k+</div>
+            <h3>Monthly Leakage</h3>
+            <p>Forgotten udhar entries, misheard totals, and surprise stock-outs of fast-moving items like Maggi, Milk, and Sugar.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Problem</span>
+        <span>Slide 2 / 8</span>
+      </div>
+    </section>
+
+    <!-- Slide 3: The Solution -->
+    <section class="slide">
+      <div>
+        <span class="slide-tag">The Solution</span>
+        <h2>One Mic Button. Compound Hindi/Hinglish Understanding.</h2>
+        <div class="grid-2">
+          <div class="card">
+            <h3>1. Speak Naturally (Tap or Hold)</h3>
+            <p>Supports Hindi, Hinglish, UP/Bhojpuri-inflected Hindi, and code-switched brand/item names (Maggi, Sugar, Packet, Udhar, Payment).</p>
+          </div>
+          <div class="card">
+            <h3>2. Instant Structured Preview</h3>
+            <p>Extracts customer, entry type (credit/payment/stock), amount, and remaining stock—and previews the updated running balance.</p>
+          </div>
+          <div class="card">
+            <h3>3. Voice Read-Back &amp; Confirm</h3>
+            <p>Speaks back: <em>“Ramesh Sharma ka udhar ab 1,250 rupaye, Maggi 8 bachi hai. Save karoon?”</em> — Save with <em>“Haan”</em>.</p>
+          </div>
+          <div class="card">
+            <h3>4. Instant Lookup &amp; Settlement</h3>
+            <p>Ask <em>“Ramesh Sharma ka kitna baaki hai?”</em> or say <em>“Ramesh Sharma ne 500 de diye”</em> to settle dues hands-free.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Solution</span>
+        <span>Slide 3 / 8</span>
+      </div>
+    </section>
+
+    <!-- Slide 4: Built for Real Shop Noise & Ambiguity -->
+    <section class="slide">
+      <div>
+        <span class="slide-tag">Secret Sauce • Edge-Case UX</span>
+        <h2>Designed for Noisy Counters, Not Quiet Labs</h2>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Background Shop Noise</h3>
+            <p>When audio confidence drops, we never guess silently. App says: <em>“Dukaan mein shor hai, kripya thoda saaf ya mic ke paas bolen”</em> and highlights the mic.</p>
+          </div>
+          <div class="card">
+            <h3>Targeted Disambiguation</h3>
+            <p>If <em>“Ramesh bhai”</em> matches 2 people, we ask only: <em>“Kaunsa Ramesh—Sharma ya Yadav?”</em> without wiping the amount or item.</p>
+          </div>
+          <div class="card">
+            <h3>Mixed Number &amp; Accent Normalization</h3>
+            <p>Normalizes <em>“teen sau pachas”</em>, Devanagari <em>“३५०”</em>, and Bhojpuri <em>“likh da / bachal ba”</em> into clean ledger records + 1-tap Edit fallback.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Product Craft</span>
+        <span>Slide 4 / 8</span>
+      </div>
+    </section>
+
+    <!-- Slide 5: Market Opportunity -->
+    <section class="slide">
+      <div>
+        <span class="slide-tag">Market Opportunity</span>
+        <h2>Capturing Bharat's Informal Retail Backbone</h2>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Bottom-Up Wedge</h3>
+            <ul>
+              <li><strong>TAM:</strong> 12M+ kirana &amp; general stores across India (~$600B+ grocery retail).</li>
+              <li><strong>SAM:</strong> 4.5M+ smartphone-enabled Tier-2/Tier-3 &amp; semi-urban shopkeepers.</li>
+              <li><strong>SOM (Year 1–2):</strong> 250K active shops in UP, Bihar, MP, and Rajasthan Hindi-belt corridors.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Why Now?</h3>
+            <ul>
+              <li>UPI &amp; smartphone penetration is near-universal among urban &amp; semi-urban merchants.</li>
+              <li>Low-latency Indic ASR + TTS models make sub-2-second Hinglish voice loops viable on budget Android phones.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Market</span>
+        <span>Slide 5 / 8</span>
+      </div>
+    </section>
+
+    <!-- Slide 6: Business Model -->
+    <section class="slide">
+      <div>
+        <span class="slide-tag">Business Model</span>
+        <h2>Free Core Voice Ledger → High-Margin Fintech &amp; Supply</h2>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Freemium SaaS</h3>
+            <p>Core voice udhar &amp; stock tracking is free forever. <strong>₹99/month</strong> Pro tier for WhatsApp payment reminders &amp; multi-staff sync.</p>
+          </div>
+          <div class="card">
+            <h3>UPI Udhar Recovery</h3>
+            <p>One-tap WhatsApp payment links with auto-generated voice/text reminders to speed up credit collection.</p>
+          </div>
+          <div class="card">
+            <h3>Distributor Re-Order</h3>
+            <p>Low-stock alerts (<em>“Maggi 8 bachi hai”</em>) convert directly into 1-tap wholesale replenishment with FMCG distributors.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Monetization</span>
+        <span>Slide 6 / 8</span>
+      </div>
+    </section>
+
+    <!-- Slide 7: Architecture -->
+    <section class="slide">
+      <div>
+        <span class="slide-tag">Tech Architecture</span>
+        <h2>Lightweight, Offline-Resilient Mobile Web &amp; Indic Voice</h2>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Current Prototype Stack</h3>
+            <ul>
+              <li>Zero-dependency mobile-first PWA architecture.</li>
+              <li>Web Speech API (`hi-IN` / `en-IN`) + confidence gating.</li>
+              <li>Custom Hindi/Hinglish/Regional number &amp; entity parser.</li>
+              <li>Local-first `localStorage` persistence for instant speed.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Production Scale Stack</h3>
+            <ul>
+              <li>Indic Whisper / Bhashini / Gemini Live streaming ASR for noisy environments.</li>
+              <li>IndexedDB offline queue with background cloud sync.</li>
+              <li>WhatsApp Business API for automated udhar receipts.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Architecture</span>
+        <span>Slide 7 / 8</span>
+      </div>
+    </section>
+
+    <!-- Slide 8: Roadmap & Ask -->
+    <section class="slide">
+      <div>
+        <span class="slide-tag">Roadmap &amp; Next Steps</span>
+        <h2>From Working Voice Prototype to 10,000 Kiranas</h2>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Q1: Field Pilot</h3>
+            <p>Test with 50 kirana owners in Lucknow &amp; Kanpur; tune regional Bhojpuri/Awadhi vocabulary &amp; noise thresholds.</p>
+          </div>
+          <div class="card">
+            <h3>Q2: WhatsApp + UPI</h3>
+            <p>Launch automated Hindi/Hinglish WhatsApp udhar reminders with embedded UPI collect links.</p>
+          </div>
+          <div class="card">
+            <h3>Q3: B2B Restock</h3>
+            <p>Connect low-stock voice alerts to local FMCG wholesalers for 1-tap morning restocking.</p>
+          </div>
+        </div>
+        <div class="quote-box" style="background: var(--green-soft); border-color: var(--green); color: #14532d;">
+          Live Prototype Ready: Open <strong>index.html</strong> to test Tap-or-Hold Voice, Ambiguity Handling, and Noise Recovery.
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Roadmap</span>
+        <span>Slide 8 / 8</span>
+      </div>
+    </section>
+  </div>
+
+  <div class="controls">
+    <button class="nav-btn" id="prev">← Prev</button>
+    <span id="counter">1 / 8</span>
+    <button class="nav-btn" id="next">Next →</button>
+    <a class="demo-link" href="./index.html">Open Live App ↗</a>
+  </div>
+
+  <script>
+    const slides = document.querySelectorAll('.slide');
+    const counter = document.getElementById('counter');
+    let idx = 0;
+
+    function show(n) {
+      idx = (n + slides.length) % slides.length;
+      slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+      counter.textContent = `${idx + 1} / ${slides.length}`;
+    }
+
+    document.getElementById('prev').addEventListener('click', () => show(idx - 1));
+    document.getElementById('next').addEventListener('click', () => show(idx + 1));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') show(idx + 1);
+      if (e.key === 'ArrowLeft') show(idx - 1);
+    });
+  </script>
+</body>
+</html>
