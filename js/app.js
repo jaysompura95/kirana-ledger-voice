@@ -22,6 +22,7 @@ import {
 
 let state = loadStore();
 let activeTab = 'recent';
+let searchQuery = '';
 let currentMode = 'IDLE'; // 'IDLE' | 'LISTENING' | 'CLARIFY' | 'CONFIRM' | 'LOOKUP'
 let pendingDraft = null;
 let pendingUncertainField = null;
@@ -36,6 +37,7 @@ const el = {
   langPills: document.querySelectorAll('.lang-pill'),
   voiceStatusCard: document.getElementById('voice-status-card'),
   statusBadge: document.getElementById('status-badge'),
+  waveform: document.getElementById('waveform'),
   btnCancelVoice: document.getElementById('btn-cancel-voice'),
   liveTranscript: document.getElementById('live-transcript'),
   systemPromptText: document.getElementById('system-prompt-text'),
@@ -58,6 +60,7 @@ const el = {
   btnCloseLookup: document.getElementById('btn-close-lookup'),
 
   tabBtns: document.querySelectorAll('.tab-btn'),
+  ledgerSearch: document.getElementById('ledger-search'),
   ledgerList: document.getElementById('ledger-list'),
 
   micWrapper: document.getElementById('mic-pulse-ring').parentElement,
@@ -97,8 +100,10 @@ function hideAllCards() {
 
 function setMicState(status) {
   el.micWrapper.classList.remove('listening', 'noise-highlight');
+  el.waveform.classList.add('hidden');
   if (status === 'listening') {
     el.micWrapper.classList.add('listening');
+    el.waveform.classList.remove('hidden');
     el.micHint.textContent = 'Sun raha hoon... Bolein';
   } else if (status === 'noise') {
     el.micWrapper.classList.add('noise-highlight');
@@ -128,12 +133,21 @@ function renderLedgerList() {
 
   el.ledgerList.innerHTML = '';
 
+  const q = searchQuery.trim().toLowerCase();
+
   if (activeTab === 'recent') {
-    if (state.entries.length === 0) {
-      el.ledgerList.innerHTML = '<li class="ledger-item"><span class="item-meta">Koi entry nahi hai. Mic dabakar shuru karein!</span></li>';
+    const filtered = state.entries.filter((entry) => {
+      if (!q) return true;
+      return (
+        (entry.customer_name || '').toLowerCase().includes(q) ||
+        (entry.item_name || '').toLowerCase().includes(q)
+      );
+    });
+    if (filtered.length === 0) {
+      el.ledgerList.innerHTML = '<li class="ledger-item"><span class="item-meta">Koi entry nahi mili.</span></li>';
       return;
     }
-    state.entries.slice(0, 12).forEach((entry) => {
+    filtered.slice(0, 12).forEach((entry) => {
       const li = document.createElement('li');
       li.className = 'ledger-item';
 
@@ -167,22 +181,34 @@ function renderLedgerList() {
       el.ledgerList.appendChild(li);
     });
   } else if (activeTab === 'customers') {
-    state.customers.forEach((cust) => {
-      const li = document.createElement('li');
-      li.className = 'ledger-item';
-      li.innerHTML = `
-        <div class="item-left">
-          <span class="item-title">${cust.name}</span>
-          <span class="item-meta">Updated: ${cust.updatedAt}</span>
-        </div>
-        <div class="item-right">
-          <span class="item-amount ${cust.balance > 0 ? 'credit' : 'payment'}">₹${formatINR(cust.balance)}</span>
-        </div>
-      `;
-      el.ledgerList.appendChild(li);
-    });
+    state.customers
+      .filter((cust) => !q || cust.name.toLowerCase().includes(q))
+      .forEach((cust) => {
+        const li = document.createElement('li');
+        li.className = 'ledger-item';
+        const waText = encodeURIComponent(
+          `Namaste ${cust.name} ji, Sharma General Store par aapka ₹${formatINR(cust.balance)} udhar baaki hai. Kripya suvidha anusar jama karein.`
+        );
+        const remindLink =
+          cust.balance > 0
+            ? `<a class="wa-remind-btn" href="https://wa.me/?text=${waText}" target="_blank" rel="noopener">📲 Remind</a>`
+            : '';
+        li.innerHTML = `
+          <div class="item-left">
+            <span class="item-title">${cust.name}</span>
+            <span class="item-meta">Updated: ${cust.updatedAt}</span>
+          </div>
+          <div class="item-right">
+            <div class="item-amount ${cust.balance > 0 ? 'credit' : 'payment'}">₹${formatINR(cust.balance)}</div>
+            ${remindLink}
+          </div>
+        `;
+        el.ledgerList.appendChild(li);
+      });
   } else if (activeTab === 'stock') {
-    const sorted = [...state.stock].sort((a, b) => a.qty - b.qty);
+    const sorted = [...state.stock]
+      .filter((item) => !q || item.name.toLowerCase().includes(q))
+      .sort((a, b) => a.qty - b.qty);
     sorted.forEach((item) => {
       const isLow = item.qty <= item.threshold;
       const li = document.createElement('li');
@@ -555,6 +581,11 @@ el.tabBtns.forEach((btn) => {
     activeTab = btn.dataset.tab;
     renderLedgerList();
   });
+});
+
+el.ledgerSearch.addEventListener('input', (e) => {
+  searchQuery = e.target.value;
+  renderLedgerList();
 });
 
 el.btnResetDemo.addEventListener('click', () => {
