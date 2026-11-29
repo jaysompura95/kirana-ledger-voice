@@ -169,6 +169,14 @@
       h2 { font-size: 1.45rem; }
       .grid-2, .grid-3 { grid-template-columns: 1fr; }
     }
+    @media print {
+      @page { size: landscape; margin: 0; }
+      body { background: var(--bg); padding: 0; display: block; }
+      .deck-frame { max-width: none; aspect-ratio: auto; box-shadow: none; border-radius: 0; }
+      .slide { display: flex !important; height: 100vh; page-break-after: always; break-after: page; }
+      .slide:last-child { page-break-after: auto; break-after: auto; }
+      .controls { display: none !important; }
+    }
   </style>
 </head>
 <body>
