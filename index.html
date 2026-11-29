@@ -21,6 +21,9 @@
           <h1>KiranaLedger <span class="badge-voice">VOICE</span></h1>
           <p class="subtitle">Sharma General Store • <span id="today-summary">₹1,570 Total Udhar</span></p>
         </div>
+        <button id="btn-about" class="icon-btn" title="About KiranaLedger Voice" aria-label="About">
+          ℹ️
+        </button>
         <button id="btn-reset-demo" class="icon-btn" title="Reset Demo Data" aria-label="Reset Demo Data">
           ↻
         </button>
@@ -207,6 +210,29 @@
             <button type="submit" class="btn-primary">Update Preview</button>
           </div>
         </form>
+      </div>
+    </div>
+
+    <!-- About Modal -->
+    <div id="about-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="about-modal-title">
+      <div class="modal-sheet about-sheet">
+        <div class="modal-header">
+          <h2 id="about-modal-title">📒 About KiranaLedger Voice</h2>
+          <button id="btn-close-about" class="icon-btn" aria-label="Close">✕</button>
+        </div>
+        <div class="about-body">
+          <p class="about-tagline"><strong>बोलो, हिसाब लिखो</strong> — Mobile-first voice udhar &amp; low-stock ledger for Indian kirana shops, grocery owners, and small retail stalls.</p>
+          <ul class="about-list">
+            <li>🎙️ <strong>Natural Voice:</strong> Hindi, Hinglish &amp; UP/Bhojpuri accents with English item/brand words.</li>
+            <li>🔊 <strong>Read-Back &amp; Confirm:</strong> Speaks back updated balances; confirm with <em>“Haan”</em> or edit in 1 tap.</li>
+            <li>🤔 <strong>Smart Disambiguation:</strong> Clarifies only uncertain names without resetting your entry.</li>
+            <li>🔇 <strong>Noise Protection:</strong> Detects shop noise and asks you to speak closer to the mic.</li>
+          </ul>
+          <div class="about-links">
+            <a href="./pitch-deck.html" class="btn-secondary about-link-btn">📊 Pitch Deck</a>
+            <a href="https://github.com/jaysompura95/kirana-ledger-voice" target="_blank" rel="noopener" class="btn-primary about-link-btn">💻 GitHub Repo</a>
+          </div>
+        </div>
       </div>
     </div>
 

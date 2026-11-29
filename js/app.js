@@ -33,6 +33,9 @@ let isHoldGesture = false;
 // DOM Elements
 const el = {
   todaySummary: document.getElementById('today-summary'),
+  btnAbout: document.getElementById('btn-about'),
+  aboutModal: document.getElementById('about-modal'),
+  btnCloseAbout: document.getElementById('btn-close-about'),
   btnResetDemo: document.getElementById('btn-reset-demo'),
   langPills: document.querySelectorAll('.lang-pill'),
   voiceStatusCard: document.getElementById('voice-status-card'),
@@ -586,6 +589,18 @@ el.tabBtns.forEach((btn) => {
 el.ledgerSearch.addEventListener('input', (e) => {
   searchQuery = e.target.value;
   renderLedgerList();
+});
+
+el.btnAbout.addEventListener('click', () => {
+  el.aboutModal.classList.remove('hidden');
+});
+
+el.btnCloseAbout.addEventListener('click', () => {
+  el.aboutModal.classList.add('hidden');
+});
+
+el.aboutModal.addEventListener('click', (e) => {
+  if (e.target === el.aboutModal) el.aboutModal.classList.add('hidden');
 });
 
 el.btnResetDemo.addEventListener('click', () => {
